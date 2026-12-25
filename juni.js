@@ -1,0 +1,89 @@
+/* 伝説の剣：全国の順位（足し物。外すと、この端末の順位だけになる）
+   名前を決めて「出す」を押した人の点だけを送る。借りる物は window.KenCore だけ。 */
+window.KenJuni = (() => {
+  'use strict';
+  const $ = id => document.getElementById(id), C = () => window.KenCore, J = () => C().save().juni;
+  const TAN = { total: 'ダメ', slash: '点', chant: '点', nuki: '人', kyou: '点' };
+  let zenkoku = true, obi = '0', last = null, ban = 0, kumiZumi = false;
+
+  function dare() {
+    if (!J().dare) { J().dare = [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join(''); C().hozon(); }
+    return J().dare;
+  }
+  async function hanasu(url, opt = {}) {
+    try {
+      const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout?.(7000), ...opt }), o = await r.json();
+      return o.ok ? o : null;
+    } catch (e) { return null; }
+  }
+  async function okuru(d) {
+    last = d;
+    if (!J().dasu) return null;
+    return hanasu(C().api('juni'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'ken1', dare: dare(), name: J().na, lv: C().save().lv, han: window.KEN_HAN, tameshi: C().tameshi || undefined, ...d }) });
+  }
+  function naKaku(ato) {                          // 名前を決める紙
+    C().choice('全国の順位に出す', 'この名前と点が、全国の順位に出ます。名前は10文字まで。本名は書かないでください。<input id="juni-na" type="text" maxlength="10" placeholder="名無しの剣士" autocomplete="off" style="display:block; width:100%; margin-top:12px; font-size:17px;">', [
+      { label: 'この名前で出す', id: 'juni-dasu', fn: async () => { J().na = n.value.trim(); J().dasu = true; C().hozon(); await ato?.(); } },
+      { label: J().dasu ? '出すのをやめる' : 'やめておく', cls: 'btn-secondary', fn: () => { if (J().dasu) { J().dasu = false; C().hozon(); C().toast('これからの記録は全国に出ません'); miseru(); } } }
+    ]);
+    const n = $('juni-na');
+    n.value = J().na || '';
+  }
+
+  /* 結果の紙に「全国 何位」を1行で出す */
+  async function kekka(btn, d) {
+    const id = ++ban;
+    btn.hidden = false; btn.disabled = false;
+    btn.onclick = () => { C().sfx.osu(); if (J().dasu) { zenkoku = true; C().junihe(d.kyou ? 'kyou' : d.shu === 'nuki' ? 'nuki' : 'total'); } else naKaku(() => kekka(btn, d)); };
+    if (!J().dasu) { last = d; btn.textContent = '全国の順位に出す'; return; }
+    btn.textContent = '全国の順位を調べています…';
+    const o = await okuru(d);
+    if (id !== ban) return;
+    btn.textContent = !o ? '今は全国の順位につながりません' : o.rank ? `今日の全国 ${o.rank}位（${o.nin}人中）` : '全国の順位を見る';
+  }
+
+  /* 順位の場面 */
+  function kumi() {
+    if (kumiZumi) return;
+    kumiZumi = true;
+    $('rank-basho-tabs').hidden = false;
+    $('rank-basho-tabs').addEventListener('click', ev => { const b = ev.target.closest('.tab-btn'); if (b) { C().sfx.osu(); zenkoku = b.dataset.basho === 'zen'; miseru(); } });
+    $('rank-obi-tabs').addEventListener('click', ev => { const b = ev.target.closest('.tab-btn'); if (b) { C().sfx.osu(); obi = b.dataset.obi; miseru(); } });
+    $('btn-juni-na').addEventListener('click', () => { C().sfx.osu(); naKaku(async () => { if (last) await okuru(last); else C().toast('次の一太刀から、この名前で全国に出ます'); miseru(); }); });
+  }
+  function miseru() { if (C().scene() === 'scene-ranking') C().juniKaku(); }
+
+  // 全国を見ている時は、ここで書いて true を返す。false なら本体がこの端末の順位を書く
+  function egaku(cat, kikan) {
+    kumi();
+    document.querySelectorAll('#rank-basho-tabs .tab-btn').forEach(b => b.classList.toggle('active', (b.dataset.basho === 'zen') === zenkoku));
+    document.querySelectorAll('#rank-obi-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.obi === obi));
+    document.querySelectorAll('#rank-cat-tabs .zen-dake').forEach(b => { b.hidden = !zenkoku; });
+    $('rank-obi-tabs').hidden = !zenkoku; $('btn-juni-na').hidden = !zenkoku;
+    $('rank-period-tabs').hidden = zenkoku && cat === 'kyou';
+    if (!zenkoku) { if (cat === 'nuki' || cat === 'kyou') { document.querySelector('#rank-cat-tabs [data-cat="total"]').click(); return true; } return false; }
+    $('btn-juni-na').textContent = J().dasu ? `名前：${J().na || '名無しの剣士'}` : '自分も順位に出す';
+    const list = $('rank-list'), id = ++ban;
+    list.innerHTML = '<div class="card rank-kara">順位を取り寄せています…</div>';
+    hanasu(C().api('juni') + '?' + new URLSearchParams({ mode: 'ken1', cat, kikan: cat === 'kyou' ? 'today' : kikan, obi, dare: J().dasu ? dare() : '' })).then(o => {
+      if (id !== ban || C().scene() !== 'scene-ranking') return;
+      list.textContent = '';
+      const kara = t => { const e = document.createElement('div'); e.className = 'card rank-kara'; e.textContent = t; list.append(e); };
+      if (!o) return kara('今は全国の順位につながりません。少し待って、もう一度開いてください');
+      if (!o.juni.length) return kara('まだだれもいません。一番乗りをねらおう');
+      const gyou = (n, r) => {
+        const e = document.createElement('div'); e.className = 'rank-item' + (r.ore ? ' highlight' : '');
+        e.innerHTML = '<div class="rank-num"></div><div class="rank-na"><b></b><small></small></div><div class="rank-ten"></div>';
+        e.children[0].textContent = n; if (n <= 3) e.children[0].classList.add('top' + n);
+        e.querySelector('b').textContent = r.na; e.querySelector('small').textContent = `Lv.${r.lv}${cat === 'total' && r.waza ? '　' + r.waza : ''}`;
+        e.children[2].textContent = r.ten.toLocaleString() + TAN[cat];
+        list.append(e);
+      };
+      o.juni.forEach((r, i) => gyou(i + 1, r));
+      if (o.ore && o.ore.rank > o.juni.length) gyou(o.ore.rank, { na: J().na || '名無しの剣士', lv: C().save().lv, ten: o.ore.ten, ore: true });
+    });
+    return true;
+  }
+  return Object.freeze({ okuru, kekka, egaku });
+})();

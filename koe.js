@@ -57,6 +57,7 @@
     ov.setAttribute('aria-modal', 'true');
     ov.setAttribute('aria-label', title);
     document.body.appendChild(ov);
+    if (window.KenCore && !history.state?.ken) history.pushState({ ken: 1 }, '');   // 端末の「戻る」で窓だけを閉じる
     return box;
   }
   function close() {
@@ -138,7 +139,7 @@
     [
       'マイクの声は、お使いのブラウザの聞き取り機能（Google や Apple など）が文字に変えます。声の録音は、このゲームでは残しません。',
       '聞き取った文字は、読みをひらがなに直すためにゲームのサーバーへ送りますが、残しません。',
-      '遊んだ記録は、この端末の中だけに残ります。',
+      '遊んだ記録は、この端末の中に残ります。「全国の順位に出す」を選んだ時だけ、名前・段位・点・技と剣の名前をゲームのサーバーへ送り、順位に並べます。',
       'ここから送った声は、ゲームを直すために残します。送った文をそのまま他の人に見せる事はありません。'
     ].forEach(t => d.append(el('p', { textContent: t, style: 'margin:6px 0' })));
     return d;
