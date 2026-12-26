@@ -1,1 +1,1 @@
-window.KEN_HAN = "1.4.0";
+window.KEN_HAN = "1.5.0";

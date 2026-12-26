@@ -45,7 +45,7 @@
   function el(tag, props, ...kids) {
     const e = document.createElement(tag);
     Object.assign(e, props || {});
-    kids.forEach(k => k != null && e.append(k));
+    kids.forEach(k => k != null && k !== false && e.append(k));
     return e;
   }
 
@@ -107,7 +107,7 @@
       send.disabled = true;
       msg.textContent = '送っています…';
       try {
-        const body = { kind: draft.kind, text: text.value, name: name.value, han: HAN, scene };
+        const body = { kind: draft.kind, text: text.value, name: name.value, han: HAN, scene: (now.go === 'en' ? 'en ' : '') + scene };
         if (chk.checked) body.heard = heard;
         if (TAMESHI) body.tameshi = true;
         const r = await call(API, body);
@@ -118,7 +118,7 @@
         done.append(
           el('p', { textContent: 'ありがとうございます。読んで、直すかどうかを決めます。どうなったかは「みんなの声」で見られます。' }),
           el('div', { className: 'koe-row' },
-            el('button', { className: 'btn btn-cyan', id: 'koe-to-ita', textContent: 'みんなの声', onclick: openIta }),
+            ITA && el('button', { className: 'btn btn-cyan', id: 'koe-to-ita', textContent: 'みんなの声', onclick: openIta }),
             el('button', { className: 'btn btn-secondary', id: 'koe-close', textContent: '閉じる', onclick: close })));
       } catch (e) {
         msg.textContent = e.message === '429' ? '続けて届きすぎています。少し待ってから送ってください' : '送れませんでした。書いた文は残っています。もう一度押してください';
@@ -145,6 +145,7 @@
     return d;
   }
 
+  const ITA = now.go !== 'en';                    // 「みんなの声」の板は中身が日本語なので、英語版では出さない
   async function openIta() {
     const box = open('みんなの声');
     const list = el('div', { id: 'koe-list', textContent: '読み込み中…' });
@@ -204,7 +205,7 @@
     const a = document.getElementById(after);
     if (!a) return;
     const row = el('div', { className: 'koe-entry' }, el('button', { className: 'btn btn-secondary btn-sm', id, textContent: '声を送る', onclick: openSend }));
-    if (withIta) row.append(el('button', { className: 'btn btn-secondary btn-sm', id: id + '-ita', textContent: 'みんなの声', onclick: openIta }));
+    if (withIta && ITA) row.append(el('button', { className: 'btn btn-secondary btn-sm', id: id + '-ita', textContent: 'みんなの声', onclick: openIta }));
     a.after(row);
   }
   entry('btn-open-dojo', true, 'btn-koe-title');

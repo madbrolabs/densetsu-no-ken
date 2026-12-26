@@ -231,7 +231,7 @@ button.rank-item{width:100%;text-align:left;font:inherit;cursor:pointer}
     mae();
   }
 
-  /* 1つずつ聞いて押す窓（声を並べて1つを選ばせる形にはしない＝特許部 12/25）。retsu＝先に聞く声の並び。無くなったら、まだあまり聞かれていない声を受け口からもらう */
+  /* 1つずつ聞いて押す窓（声を並べて1つを選ばせる形にはしない）。retsu＝先に聞く声の並び。無くなったら、まだあまり聞かれていない声を受け口からもらう */
   function kiku(retsu = []) {
     const box = hiraku('いい声を聞く'), id = ++bun, ima = () => mado && id === bun, naka = el('div');
     box.append(naka);

@@ -3,21 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>伝説の剣を抜くゲーム</title>
+<title>伝説の剣｜声で剣を抜くゲーム - KAI Lab</title>
 <meta name="description" content="声で呪文を唱え、指で剣を振る。岩に刺さった剣を引き抜いて、今日の一撃を決めるゲーム。スマホでそのまま遊べます。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://madbrolabs.github.io/densetsu-no-ken/">
 <meta property="og:url" content="https://madbrolabs.github.io/densetsu-no-ken/">
 <meta property="og:image" content="https://madbrolabs.github.io/densetsu-no-ken/shoukai.jpg">
-<meta property="og:title" content="伝説の剣を抜くゲーム">
+<meta property="og:site_name" content="KAI Lab">
+<meta property="og:title" content="伝説の剣">
+<meta name="twitter:title" content="伝説の剣">
 <meta property="og:description" content="声で呪文を唱え、指で剣を振る。岩に刺さった剣を引き抜いて、今日の一撃を決めろ。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0d10">
+<link rel="alternate" hreflang="ja" href="https://madbrolabs.github.io/densetsu-no-ken/">
+<link rel="alternate" hreflang="en" href="https://madbrolabs.github.io/densetsu-no-ken/en">
+<link rel="alternate" hreflang="x-default" href="https://madbrolabs.github.io/densetsu-no-ken/en">
+<script>
+// 言葉：?lang= → 前に選んだ方 → 前から遊んでいる人は日本語 → 端末の言葉。検索・紹介のロボットは飛ばさない
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), g = q.get('lang'), K = 'densetsu_no_ken_go';
+    if (g === 'en' || g === 'ja') localStorage.setItem(K, g);
+    else g = localStorage.getItem(K) || (localStorage.getItem('densetsu_no_ken_save_v1') ? 'ja' : /^ja/i.test((navigator.languages || [])[0] || navigator.language || 'ja') ? 'ja' : 'en');
+    if (g === 'en' && !/bot|crawl|spider|facebookexternalhit|preview|slurp|embedly/i.test(navigator.userAgent)) { q.delete('lang'); location.replace('en.html' + (q + '' ? '?' + q : '') + location.hash); }
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-@font-face { font-family: "KenFude"; src: url('ji/fude.woff2?4') format('woff2'); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "KenHonbun"; src: url('ji/honbun.woff2?4') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "KenFude"; src: url('ji/fude.woff2?5') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "KenHonbun"; src: url('ji/honbun.woff2?5') format('woff2'); font-weight: 400 900; font-display: swap; }
 :root {
   --fude: "KenFude", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --honbun: "KenHonbun", "Yu Mincho", "Hiragino Mincho ProN", serif;
@@ -1838,6 +1854,7 @@ h2 { font-size: 27px !important; letter-spacing: .04em; line-height: 1.2; text-s
 .title-shita .btn, .koe-entry .btn {
   flex: 0 0 auto; background: none; box-shadow: none; min-height: 40px; padding: 4px 10px; color: #e2d5ba; font-size: 13px; text-decoration: underline; text-decoration-color: rgba(226,213,186,.4); text-underline-offset: 5px; text-shadow: 0 1px 3px #000;
 }
+.kaisha { display: block; width: fit-content; margin: 0 auto; padding: 7px 10px 4px; font-size: 11.5px; color: #b9ad94; text-decoration: none; text-shadow: 0 1px 3px #000; }
 .title-shita .koe-entry { margin: 0; gap: 0; }
 #speech-support-note { flex: 1 0 100%; text-align: center; font-size: 12px; color: #f0c8a0 !important; text-shadow: 0 1px 3px #000; }
 @media (max-height: 700px) { .fuda { height: 164px; padding-top: 28px; } .fuda:nth-child(1) { height: 184px; } .fuda b { font-size: 18px; } .fuda:nth-child(1) b { font-size: 29px; } .title-status { padding: 4px 18px 6px; } .title-shita { padding-top: 4px; } }
@@ -2076,7 +2093,9 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
         <div id="speech-support-note"></div>
         <button class="btn" id="btn-open-story-select">章選び</button>
         <button class="btn" id="btn-open-dojo">道場の説明</button>
+        <button class="btn" data-go="en" lang="en">English</button>
       </div>
+      <a class="kaisha" href="https://kailab.co.jp/#game" target="_blank" rel="noopener">作った所：カイラボ（KAI Lab）</a>
     </section>
 
     <!-- 1. DOJO SCENE -->
@@ -2443,6 +2462,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
           <button class="btn btn-secondary btn-sm" id="btn-set-bgm" style="flex:1;">音楽：ON</button>
           <button class="btn btn-secondary btn-sm" id="btn-set-dojo" style="flex:1;">道場をもう一度見る</button>
         </div>
+        <button class="btn btn-secondary btn-sm btn-block" data-go="en" lang="en" style="margin-top:10px;">English</button>
         <button class="btn btn-secondary btn-sm btn-block" id="btn-hikitsugi" style="margin-top:10px;">別の端末へ引き継ぐ</button>
         <button class="btn btn-danger btn-sm btn-block" id="btn-reset-save" style="margin-top:10px;">記録をすべて初期化する</button>
       </div>
@@ -2770,14 +2790,14 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 </div>
 
 <script>window.KEN_API = "https://ken.133-18-160-165.sslip.io/ken/api/";</script>
-<script src="kotodama.js?1.4.0"></script>
+<script src="kotodama.js?1.5.0"></script>
 <!-- 足し物（どれを外しても本体は動く）：言葉・敵の動き -->
-<script src="kotoba.js?1.4.0"></script>
-<script src="ugoki.js?1.4.0"></script>
-<script src="tatakai.js?1.4.0"></script>
-<script src="juni.js?1.4.0"></script>
-<script src="fuda.js?1.4.0"></script>
-<script src="iikoe.js?1.4.0"></script>
+<script src="kotoba.js?1.5.0"></script>
+<script src="ugoki.js?1.5.0"></script>
+<script src="tatakai.js?1.5.0"></script>
+<script src="juni.js?1.5.0"></script>
+<script src="fuda.js?1.5.0"></script>
+<script src="iikoe.js?1.5.0"></script>
 <script>
 (() => {
   'use strict';
@@ -2797,7 +2817,13 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 
   // 詠唱の難しさ（★1〜5・かなの長さで決まる）
   // ★1＝7〜12かな／★2＝13〜18かな／★3＝19〜26かな／★4＝27〜34かな／★5＝35かな以上
+  const EIGO = window.KEN_EIGO || null;            // 英語版の印と、聞き取った字の比べ（en/oto.js）。日本語版では無い
+  const NIHONGO = window.KEN_NIHONGO || null;      // 英語版で、日本語の詠唱をローマ字で唱える時の表（en/nihongo.js）
+  const nihongoDe = () => !!(EIGO && NIHONGO && save.tonae === 'ja');
+  const eigoNoJi = s => !!EIGO && !/[ぁ-ゖ]/.test(s);
+  const eigoDe = () => !!EIGO && !kokoro();        // 英語版を声で遊ぶ時。描く → 唱える → 斬る を1つずつ順に進める
   function getChantDifficulty(kana) {
+    if (EIGO) { const n = EIGO.onsetsu(kana); return n <= 8 ? 1 : n <= 12 ? 2 : n <= 17 ? 3 : n <= 23 ? 4 : 5; }
     const len = String(kana || '').replace(/[、。，．・！？!?\s「」『』()（）\-ー―~〜]/g, '').length;
     if (len <= 12) return 1;
     if (len <= 18) return 2;
@@ -2862,10 +2888,14 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   const KOTOBA = window.KEN_KOTOBA || {};          // 足し物 kotoba.js（詠唱・技・せりふ）
   CHANTS.push(...(KOTOBA.chants || []));
   for (const ch of CHANTS) {
-    ch.diff = getChantDifficulty(ch.kana);
+    ch.diff ||= getChantDifficulty(ch.kana);
   }
 
   // 伝説の剣（成功時）
+  const chantsIma = () => nihongoDe() ? NIHONGO.chants : CHANTS;
+  const eishouWa = id => (nihongoDe() && NIHONGO.chants.find(c => c.id === 'ja_' + id)) || CHANTS.find(c => c.id === (KOTOBA.kawari?.[id] || id));   // 物語と祠で使う詠唱（英語版は別の番号）
+  const wazaNa = sk => (nihongoDe() && !run.isTrash && NIHONGO.waza[sk.id]?.[0]) || sk.name;
+  const naMoto = na => KOTOBA.namae?.moto[na] || na, naMise = na => KOTOBA.namae?.mise[na] || na;   // 記録に残す名前は日本語にそろえ、見せる時に直す
   const SWORDS = [
     { id:'sw1', rarity:'並', name:'蒼穹の騎士剣', desc:'澄んだ青光を宿す古の騎士の剣。', power:1.0, colors:['#6be3ff','#2368cc','#e6f7ff'] },
     { id:'sw2', rarity:'並', name:'白銀の風切丸', desc:'振るうだけで疾風を呼ぶ細身の刀。', power:1.05, colors:['#e6f0ff','#7b92b8','#ffffff'] },
@@ -3544,7 +3574,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     const ch = STORY_CHAPTERS[Math.min(save.story.chapter || 0, STORY_CHAPTERS.length - 1)];
     const j = save.journey || { started: false, completed: false, currentChapter: 0 };
     const jCh = JOURNEY_CHAPTERS[Math.min(j.currentChapter || 0, JOURNEY_CHAPTERS.length - 1)];
-    document.querySelector('#btn-start-story small').textContent = storyDone ? '済' : save.story.started ? ch.shortTitle.split('「')[0] : '';
+    document.querySelector('#btn-start-story small').textContent = storyDone ? '済' : save.story.started ? ch.shortTitle.split(EIGO ? ':' : '「')[0] : '';
     document.querySelector('#btn-start-journey small').textContent = j.completed ? '第一部 完' : j.started ? jCh.shortLabel : '';
   }
 
@@ -3602,9 +3632,10 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   ];
 
   // 長い言葉から先に読みに直す（「閃」が先に直って「縦一閃」が読めなくなるのを防ぐ）
-  const KANJI_TO_KANA_LONG_FIRST = KANJI_TO_KANA.concat(KOTOBA.yomi || [], SKILLS.map(s => [s.name, s.kana])).sort((a, b) => b[0].length - a[0].length);
+  const KANJI_TO_KANA_LONG_FIRST = KANJI_TO_KANA.concat(KOTOBA.yomi || [], NIHONGO?.yomi || [], SKILLS.map(s => [s.name, s.kana])).sort((a, b) => b[0].length - a[0].length);
   function toKanaNormalized(str) {
     if (!str) return '';
+    if (EIGO && !nihongoDe()) return String(str).trim();
     let s = String(str).trim();
     for (const [k, v] of KANJI_TO_KANA_LONG_FIRST) {
       if (s.includes(k)) s = s.split(k).join(v);
@@ -3655,6 +3686,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   }
 
   function heardKana(raw) {
+    if (EIGO && !nihongoDe()) return String(raw || '').trim();
     const cands = withYomi([String(raw || '')].concat(speechAlts || [])).filter(Boolean);
     let best = '', bestK = 1e9;
     for (const c of cands) {
@@ -3665,6 +3697,8 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     }
     return best;
   }
+
+  const kikoetaJi = raw => !nihongoDe() ? heardKana(raw) : currentScene === 'scene-chant' && run.voiceScore > .85 ? tehonJi(run.chant) : NIHONGO.romaji(heardKana(raw));   // 画面に出す、聞こえた言葉
 
   function levenshtein(a, b) {
     const m = a.length, n = b.length;
@@ -3732,6 +3766,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   }
   let speechAlts = []; // 聞き取りの候補（いちばん上以外も見る）
   function evaluateShoutMatch(heardRaw, targetKana) {
+    if (EIGO) return 0;
     const cands = withYomi([heardRaw].concat(speechAlts || []));
     const target = toKanaNormalized(targetKana);
     const lt = looseKana(target);
@@ -3763,6 +3798,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 
   // 詠唱：聞き取りの候補・字違い（っ・ん・濁り）・スマホで同じ言葉が重なって届く事を許す
   function evaluateChantBest(heardRaw, targetKana) {
+    if (eigoNoJi(targetKana)) return EIGO.eishou([heardRaw].concat(speechAlts || []), targetKana);
     const cands = withYomi([heardRaw].concat(speechAlts || []));
     const target = toKanaNormalized(targetKana);
     const lt = looseKana(target);
@@ -3774,7 +3810,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       if (!heard || !lt) continue;
       const lh = looseKana(heard);
       const targets = [lt];
-      if (target.includes('つるぎ')) targets.push(looseKana(target.split('つるぎ').join('けん')));
+      if (/つるぎ/.test(target)) targets.push(looseKana(target.replace(/つるぎ/g, /けん/.source)));
       for (const tt of targets) {
         const sim = Math.max(0, 1 - wildLev(lh, tt) / Math.max(lh.length, tt.length));
         const lenRatio = Math.min(1, lh.length / tt.length);
@@ -3785,9 +3821,14 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     return Math.max(0, Math.min(1, best));
   }
 
+  const kotobaKazu = s => eigoNoJi(s) ? EIGO.onsetsu(s) : toKanaNormalized(s).length;      // 画面に出す長さ（かなの数・音節の数）
+  const kikoeWari = () => eigoNoJi(run.chant.kana) ? EIGO.naga(run.heardText) / EIGO.naga(run.chant.kana) : heardKana(run.heardText).length / toKanaNormalized(run.chant.kana).length;   // お手本のどれだけの長さが聞こえたか
+  const tsubu = s => EIGO ? s.split(' ').join(' · ') : s.split('').join('・');         // 手助けの、区切って見せる字
+  const tehonJi = c => EIGO ? c.ku.replace(/ \/ /g, ' ') : toKanaNormalized(c.kana);  // 手助けに出すお手本
   function isWaitCommand(raw) {
-    const k = toKanaNormalized(raw);
-    return k.includes('ちょっとまて') || k.includes('ちょっとまって') || k === 'まって' || k === 'まて';
+    // かなは // の中に書く（'' の中に書くと、英語版を組み立てる時に訳されて、詠唱の wait まで待ったになる）
+    if (EIGO && (EIGO.matte(raw) || !nihongoDe())) return EIGO.matte(raw);
+    return /ちょっと[待ま]っ?て|^[待ま]っ?て$/.test(toKanaNormalized(raw));
   }
 
   /* =========================================================
@@ -3820,13 +3861,15 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     document.getElementById('btn-utaikata').textContent = ko ? '声で唱える' : '声を出せない時';
     document.getElementById('btn-mic-toggle').hidden = ko;
     document.getElementById('btn-slash-mic').textContent = ko ? '声で叫ぶ' : '声を出せない時';
+    if (EIGO && currentScene === 'scene-revelation' && run.chant) return revKaku();
+    if (EIGO && currentScene === 'scene-chant' && run.chant) return openChantScene();
     if (currentScene === 'scene-chant' && run.chant) {
       run.heardText = ''; run.voiceScore = 0;
       resetMagicTrace(); updateChantMeters();
       if (ko) document.getElementById('chant-mic-status').textContent = '';
       else if (!IS_TAMESHI) startChantMic();
     }
-    if (currentScene === 'scene-slash' && !slashLocked) { slashUtaHajime(); if (!ko && !IS_TAMESHI) startSlashMic(); }
+    if (currentScene === 'scene-slash' && !slashLocked && !EIGO) { slashUtaHajime(); if (!ko && !IS_TAMESHI) startSlashMic(); }
     if (currentScene === 'scene-story' && storyState?.mode === 'drill' && storyState.drill.voice) startDojoDrill(storyState.drillIdx);
     if (currentScene === 'scene-battle') ko ? stopSpeech() : window.KenTatakai?.kiku();
   }
@@ -3871,7 +3914,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     const { onText, onState } = want;
     try {
       const rec = new SpeechRecCtor();
-      rec.lang = 'ja-JP';
+      rec.lang = EIGO && !nihongoDe() ? EIGO.go() : 'ja-JP';
       rec.interimResults = true;
       rec.continuous = true;
       rec.maxAlternatives = 5;
@@ -3887,7 +3930,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
         let interim = '';
         for (let i = ev.resultIndex; i < ev.results.length; i++) {
           const t = ev.results[i][0].transcript;
-          if (ev.results[i].isFinal) committed += t;
+          if (ev.results[i].isFinal) committed += (EIGO && !nihongoDe() && committed && !/^\s/.test(t) ? ' ' : '') + t;
           else interim += t;
         }
         // 最後の結果の、ほかの候補も控える（技名のゆるい判定で使う）
@@ -4002,7 +4045,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   // 今日の天啓：日本の日付から決まる、全員同じ詠唱。点は詠唱と太刀筋の腕だけ（装備・レベル・剣の強さは入れない）
   const KYOU_HI = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   function kyouChant() {
-    const pool = CHANTS.filter(c => c.diff >= 2 && c.diff <= 3);
+    const pool = chantsIma().filter(c => c.diff >= 2 && c.diff <= 3);
     return pool[Math.floor((Date.now() + 9 * 36e5) / 864e5) * 31 % pool.length];
   }
   function startKyou() { startRevelation({ chant: kyouChant(), kyou: true }); }
@@ -4025,28 +4068,49 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     } else {
       // 剣技レベルに応じた難しさ上限（低レベルは ★1〜★2 のみ）
       const maxDiff = getMaxChantDiffForLv(save.lv);
-      const levelPool = CHANTS.filter(c => c.diff <= maxDiff);
+      const levelPool = chantsIma().filter(c => c.diff <= maxDiff);
       // レアリティ重み抽選（並55% / 稀30% / 伝説15%）
       const r = Math.random();
       const targetRarity = r < 0.55 ? '並' : (r < 0.85 ? '稀' : '伝説');
       let pool = levelPool.filter(c => c.rarity === targetRarity && c.id !== lastChantId);
       if (!pool.length) pool = levelPool.filter(c => c.id !== lastChantId);
-      if (!pool.length) pool = levelPool.length ? levelPool : CHANTS;
+      if (!pool.length) pool = levelPool.length ? levelPool : chantsIma();
       chosen = pool[Math.floor(Math.random() * pool.length)];
       lastChantId = chosen.id;
     }
     run.chant = chosen;
+    revKaku();
+    sfxRevelation();
+    switchScene('scene-revelation');
+  }
 
-    applyDiffBadge(document.getElementById('rev-diff-badge'), chosen.diff, toKanaNormalized(chosen.kana).length);
+  function revKaku() {
+    const chosen = run.chant;
+    applyDiffBadge(document.getElementById('rev-diff-badge'), chosen.diff, kotobaKazu(chosen.kana));
     const badge = document.getElementById('rev-rarity-badge');
     badge.textContent = `珍しさ：${chosen.rarity}`;
     badge.className = 'badge ' + (chosen.rarity === '伝説' ? 'rarity-densetsu' : chosen.rarity === '稀' ? 'rarity-mare' : 'rarity-nami');
     document.getElementById('rev-chant-text').textContent = chosen.text;
-    document.getElementById('rev-chant-kana').textContent = chosen.kana;
-
-    sfxRevelation();
-    switchScene('scene-revelation');
+    document.getElementById('rev-chant-kana').textContent = EIGO ? '' : chosen.kana;
+    if (EIGO) {
+      moji('rev-moji', chosen.moji); moji('rev-imi', chosen.imi);
+      document.getElementById('rev-yarikata').textContent = kokoro() ? 'Trace the circle and chant these words in your head.' : 'First draw the circle. Then say these words out loud.';
+      document.querySelectorAll('[data-tonae]').forEach(b => b.classList.toggle('btn-secondary', (b.dataset.tonae === 'ja') !== nihongoDe()));
+    }
   }
+  function moji(id, ji) { const e = document.getElementById(id); e.textContent = ji || ''; e.hidden = !ji; }
+  // 英語版：唱える言葉を英語・日本語（ローマ字）で選ぶ。天啓の場面なら、同じ珍しさの詠唱に引き直す
+  function tonaeKaeru(to) {
+    if ((save.tonae === 'ja') === (to === 'ja')) return;
+    save.tonae = to; persistSave();
+    document.querySelectorAll('[data-tonae]').forEach(b => b.classList.toggle('btn-secondary', (b.dataset.tonae === 'ja') !== nihongoDe()));
+    if (currentScene !== 'scene-revelation' || !run.chant) return;
+    const mae = run.chant, l = chantsIma().filter(c => c.rarity === mae.rarity && c.diff === mae.diff);
+    run.chant = run.kyou ? { ...kyouChant() } : run.storyRunMode === 'ch2' ? monogatariChant() : run.storyRunMode === 'ch5' ? { ...eishouWa('e01'), rarity: mae.rarity, mult: mae.mult }
+      : { ...(l.length ? l : chantsIma())[Math.floor(Math.random() * (l.length || chantsIma().length))] };
+    revKaku();
+  }
+  const monogatariChant = () => ({ rarity: '伝説', diff: 1, mult: 1.55, ...(nihongoDe() ? NIHONGO.monogatari : { id: 'story_ch2', text: '光よ、来たれ', kana: 'ひかりよきたれ' }) });
 
   /* =========================================================
      10. 魔法陣と詠唱シーン
@@ -4091,7 +4155,9 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     sw5: makeSeal('kari-hi', '日輪の仮陣', 2, [wa(160, 160, 108), wa(160, 160, 44)]),
     sw6: makeSeal('kari-ki', '世界樹の仮陣', 2, [[[132, 292], [146, 212], ...wa(104, 170, 46, 78, 214, 26), ...wa(160, 98, 52, 170, 200, 26), ...wa(216, 170, 46, 248, 214, 26), [174, 212], [188, 292]]]),
   };
-  const nowSeal = () => ((run.chant.diff || 9) <= 2 && karinoSeals[run.chantTarget.id]) || weaponSeals[run.chantTarget.id];
+  const nowSeal = () => run.jin || ((run.chant.diff || 9) <= 2 && karinoSeals[run.chantTarget.id]) || weaponSeals[run.chantTarget.id];
+  // 英語版の陣は、詠唱や剣とは別にくじで決める（はじめのうちは画の少ない物）
+  const jinErabu = () => { const l = Object.entries(weaponSeals).filter(([id]) => id.startsWith('sw')).map(x => x[1]).concat(Object.values(karinoSeals)).filter(x => save.lv >= 8 || x.strokes.length <= 2); return l[Math.floor(Math.random() * l.length)]; };
   const woodenSeal = makeSeal('wooden', '師匠の木刀の陣', 1, magicShapes.ring.strokes);
 
   // 読みの区切りは文節に置く。聞き取りに使う原文と読みはそのまま使う。
@@ -4131,7 +4197,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     const text = document.getElementById(textId);
     reading.hidden = text.hidden = !chant;
     if (!chant) return;
-    const phrasing = (chantPhrases[chant.id] || chant.kana).split(' ');
+    const phrasing = (chant.moji ? chant.ku : chantPhrases[chant.id] || chant.kana).split(EIGO ? ' / ' : ' ');
     Kotodama.renderChant(reading, phrasing.map((words, index) => {
       if (index === phrasing.length - 1) return { text: words, voice: 'strong', pace: 'slow' };
       if (index === 0) return { text: words, voice: 'weak', pace: 'fast' };
@@ -4139,6 +4205,10 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       return { text: words };
     }));
     text.textContent = chant.text;
+    if (EIGO) {                                   // 英語は読みと字が同じなので、上の1つだけ見せる。日本語なら元の字と意味を添える
+      text.hidden = !chant.moji;
+      if (chant.moji) text.innerHTML = `<span class="ja-moji" lang="ja">${chant.moji}</span><span class="ja-imi">${chant.imi}</span>`;
+    }
     reading.querySelectorAll('.kd-words').forEach(w => { w.innerHTML = [...w.textContent].map(c => `<i>${c}</i>`).join(''); });
   }
   // 詠唱の字を、進んだ所まで染める
@@ -4156,9 +4226,10 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     let lengths = [];
     let total = 0;
     // 光が速すぎて指が追えない事がないよう、長い陣ではゆっくり進ませる（1秒に380まで）
-    const factor = Math.max(1.5, nagasa(shape.strokes) / 380 / Kotodama.guideDuration(chant.kana, 1));
+    const haku = !chant ? 12 : EIGO ? kotobaKazu(chant.kana) * (eigoNoJi(chant.kana) ? 1.5 : 1) : chant.kana;
+    const factor = Math.max(1.5, nagasa(shape.strokes) / 380 / Kotodama.guideDuration(haku, 1));
     const guide = Kotodama.createGuide(svg, {
-      shape, kana: chant.kana, factor,
+      shape, kana: haku, factor,
       onUpdate({ progress }) {
         if (readingId && !kokoro()) terasu(readingId, progress);
         let remaining = progress * total;
@@ -4223,8 +4294,40 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     run.circleScore = 0;
     run.kokoroK = kokoroHajime();
     terasu('chant-target-kana', 0);
+    if (eigoDe()) document.getElementById('magic-canvas-hint').textContent = 'Trace the light with your finger';
     magicGuide = mountChantGuide(document.getElementById('magic-seal'), document.getElementById('magic-seal-caption'),
-      nowSeal(), run.chant, 'chant-target-kana');
+      nowSeal(), eigoDe() ? null : run.chant, eigoDe() ? null : 'chant-target-kana');
+  }
+
+  /* 英語版を声で遊ぶ時の進み方。jin＝陣を描く（飛ばしてもよい） → koe＝ボタンを押して唱える */
+  function danKaeru(dan) { run.dan = dan; document.getElementById('btn-finish-chant').disabled = false; document.getElementById('scene-chant').dataset.dan = dan; }
+  function jinOwari() {                          // 全部の画を描いたか、飛ばした
+    clearTimeout(magicAutoTimer);
+    if (run.dan !== 'jin') return;
+    sfxMagicSpark();
+    koeNoDan();
+  }
+  function koeNoDan() {
+    stopMainChant();
+    magicUserStrokes = [];
+    run.jinSumi = true;
+    run.voiceScore = 0; run.heardText = ''; run.assisted = false; mainVoiceAt = 0;
+    danKaeru('koe');
+    const svg = document.getElementById('magic-seal'), na = document.getElementById('magic-seal-caption');
+    document.getElementById('btn-jin-kesu').hidden = true;
+    svg.removeAttribute('hidden');
+    if (run.journeyShrine) { svg.setAttribute('viewBox', '0 0 320 320'); svg.innerHTML = `<foreignObject width="320" height="320"><div xmlns="http://www.w3.org/1999/xhtml" class="hokora-ken">${swordJourneyArt(run.summonSword)}</div></foreignObject>`; na.hidden = true; }
+    else { Kotodama.renderShape(svg, nowSeal()); na.hidden = false; na.textContent = nowSeal().name; }
+    terasu('chant-target-kana', 0);
+    koeAnnai();
+    updateChantMeters();
+  }
+  function koeAnnai() {
+    const b = document.getElementById('btn-mic-toggle'), h = document.getElementById('magic-canvas-hint');
+    b.textContent = speechActive ? 'Stop' : run.heardText ? 'Chant again' : 'Tap and chant';
+    b.classList.toggle('kiiteru', speechActive);
+    document.getElementById('btn-finish-chant').disabled = !run.heardText;
+    h.textContent = !speechActive ? (run.heardText ? 'Tap Summon, or chant again' : 'Tap the button, then say the words') : !run.heardText ? 'Listening. Say the words!' : kikoeWari() < .8 && run.voiceScore < .85 ? 'Good! Keep going to the end' : 'I hear you!';
   }
 
   const shoukanTen = () => Math.max(0.28, 0.45 - getEquipStats().summonBonus * 0.4);   // 召喚できる詠唱の点
@@ -4232,16 +4335,19 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   function scheduleMainChantCheck() {
     clearTimeout(magicAutoTimer);
     const shape = nowSeal();
-    const ready = () => currentScene === 'scene-chant' && magicGuide && magicPointer === null &&
-      run.heardText && run.circleScore >= 0.35 &&
-      magicUserStrokes.filter(stroke => stroke.length > 1).length >= shape.strokes.length;
-    if (!ready()) return;
-    // 息つぎで召喚しない。合格点に届くか、お手本の8割の長さが聞こえるまでは「召喚する」に任せる
-    if (run.voiceScore < shoukanTen() && heardKana(run.heardText).length < toKanaNormalized(run.chant.kana).length * .8) {
-      document.getElementById('magic-canvas-hint').textContent = '陣はできた。続きを唱えよう';
+    const kakisoroe = () => magicPointer === null && magicUserStrokes.filter(stroke => stroke.length > 1).length >= shape.strokes.length;
+    if (run.dan === 'jin') {
+      if (kakisoroe()) magicAutoTimer = setTimeout(() => { if (currentScene === 'scene-chant' && kakisoroe()) jinOwari(); }, 350);
       return;
     }
-    const iikitta = run.voiceScore >= .85 || heardKana(run.heardText).length >= toKanaNormalized(run.chant.kana).length * .92;
+    const ready = () => currentScene === 'scene-chant' && run.heardText && (run.dan === 'koe' || (magicGuide && run.circleScore >= 0.35 && kakisoroe()));
+    if (!ready()) return;
+    // 息つぎで召喚しない。合格点に届くか、お手本の8割の長さが聞こえるまでは「召喚する」に任せる
+    if (run.voiceScore < shoukanTen() && kikoeWari() < .8) {
+      if (run.dan !== 'koe') document.getElementById('magic-canvas-hint').textContent = '陣はできた。続きを唱えよう';
+      return;
+    }
+    const iikitta = run.voiceScore >= .85 || kikoeWari() >= .92;
     const wait = Math.max((iikitta ? mainChantPause : 2800) - (Date.now() - mainVoiceAt), 420);
     magicAutoTimer = setTimeout(() => {
       if (ready() && !tokeiAt) finishChantAndSummon();
@@ -4251,12 +4357,13 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   function openChantScene(trashTarget = null) {
     switchScene('scene-chant');
     const c = run.chant;
-    applyDiffBadge(document.getElementById('chant-diff-badge'), c.diff || getChantDifficulty(c.kana), toKanaNormalized(c.kana).length);
+    applyDiffBadge(document.getElementById('chant-diff-badge'), c.diff || getChantDifficulty(c.kana), kotobaKazu(c.kana));
     const badge = document.getElementById('chant-rarity-badge');
     badge.textContent = `珍しさ：${c.rarity}`;
     badge.className = 'badge ' + (c.rarity === '伝説' ? 'rarity-densetsu' : c.rarity === '稀' ? 'rarity-mare' : 'rarity-nami');
     showChantReading('chant-target-kana', 'chant-target-text', c);
     run.summonSword ??= chooseSummonSword();
+    if (EIGO) { trashTarget = null; if (!run.journeyShrine) run.jin ??= jinErabu(); stopSpeech(); }
     run.chantTarget = trashTarget || run.summonSword;
     if (trashTarget) {
       badge.textContent = 'ハズレの陣';
@@ -4270,16 +4377,18 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     document.getElementById('btn-shrine-help').hidden = !run.journeyShrine || run.shrineFails < 2;
     if ((run.storyRunMode && run.storyFailCount >= 2) || (run.journeyShrine && run.shrineFails >= 2)) {
       assistBox.classList.add('show');
-      document.getElementById('chant-assist-kana').textContent = toKanaNormalized(c.kana).split('').join('・');
+      document.getElementById('chant-assist-kana').textContent = tsubu(tehonJi(c));
     } else {
       assistBox.classList.remove('show');
     }
 
     run.voiceScore = 0; run.assisted = false;
     run.heardText = '';
-    resetMagicTrace();
-    updateChantMeters();
+    danKaeru(!eigoDe() ? '' : run.journeyShrine || run.jinSumi ? 'koe' : 'jin');
+    if (run.dan === 'koe') koeNoDan();
+    else { resetMagicTrace(); updateChantMeters(); }
     updateEnemyWaitVisual('chant');
+    if (run.dan) return;                          // 英語版のマイクは、唱える番でボタンを押した時に始める
 
     // 自動でマイク開始（試しモードでない＆対応ブラウザ時）
     if (kokoro()) {
@@ -4328,12 +4437,21 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       (st) => {
         document.getElementById('chant-mic-status').textContent = st;
         document.getElementById('btn-mic-toggle').textContent = speechActive ? '停止' : '録音開始';
+        if (run.dan === 'koe') koeAnnai();
       }
     );
     if (ok) document.getElementById('btn-mic-toggle').textContent = '停止';
+    if (run.dan === 'koe') koeAnnai();
   }
+  let matteMachi = 0;
 
   function handleChantText(raw, at = Date.now()) {
+    if (EIGO && run.dan !== 'koe') return;
+    clearTimeout(matteMachi);
+    if (EIGO?.matte(raw) && !/\S\s+\S/.test(String(raw).trim())) {   // 「Wake up…」の出だしが wait と聞こえる事があるので、1語だけの時は続きが無いのを見てから
+      const r = run; matteMachi = setTimeout(() => { if (run === r && currentScene === 'scene-chant') triggerChottoMate(); }, 700);
+      return;
+    }
     if (isWaitCommand(raw)) {
       triggerChottoMate();
       return;
@@ -4343,6 +4461,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     const prev = run.voiceScore;
     run.voiceScore = run.assisted ? 1 : Math.max(prev, evaluateChantBest(raw, run.chant.kana));
     if (run.voiceScore > prev + 0.08) sfxMagicSpark();
+    if (run.dan === 'koe') { terasu('chant-target-kana', run.assisted ? 1 : Math.min(1, kikoeWari())); koeAnnai(); }
     updateChantMeters();
     scheduleMainChantCheck();
   }
@@ -4356,6 +4475,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       openChantScene();
       return;
     }
+    if (run.dan === 'koe') { koeNoDan(); updateEnemyWaitVisual('chant'); return; }
     run.voiceScore = 0; run.assisted = false;
     run.circleScore = 0;
     run.heardText = '';
@@ -4380,7 +4500,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     document.getElementById('chant-heard-text').textContent = kokoro()
       ? (run.heardText ? (run.voiceScore >= .75 ? '心の声：息がぴったり合った' : '心の声：届いた。もう一度なぞるともっと良くなる') : `心の声：${magicPointer !== null && magicGuide?.getState().hint || '光の玉と同じ速さでなぞろう'}`)
       : run.heardText
-      ? `声：「${heardKana(run.heardText)}」`
+      ? `声：「${kikoetaJi(run.heardText)}」`
       : '声：まだ聞こえていません';
   }
 
@@ -4399,7 +4519,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   }
 
   function finishChantAndSummon() {
-    if (currentScene !== 'scene-chant' || !magicGuide || magicPointer !== null) return;
+    if (currentScene !== 'scene-chant' || (run.dan ? run.dan !== 'koe' || !run.heardText : !magicGuide) || magicPointer !== null) return;
     clearTimeout(magicAutoTimer);
     clearTimeout(run.mattaTimer);
     // 言い終えてすぐ押した時は、遅れて届く声を少しだけ待つ
@@ -4426,6 +4546,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     } else {
       if (run.storyRunMode) run.storyFailCount = (run.storyFailCount || 0) + 1;
       run.weapon = aimedAtTrash ? run.chantTarget : TRASH_ITEMS[Math.floor(Math.random() * TRASH_ITEMS.length)];
+      if (EIGO && (!save.kazu.chikuwa || Math.random() < .3)) { run.weapon = TRASH_ITEMS.find(t => t.id === 'tr09'); save.kazu.chikuwa = 1; }   // 英語版は題名のちくわを、初めての外れで必ず見せる
       sfxSummonFail();
     }
 
@@ -4452,6 +4573,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       typeBadge.className = 'badge rarity-nami';
       document.getElementById('summon-item-name').textContent = run.weapon.name;
       document.getElementById('summon-item-desc').textContent = `${run.weapon.desc}（専用技：${run.weapon.skillName}）`;
+      if (KOTOBA.chikuwa && run.weapon.id === 'tr09' && !save.chikuwa) { document.getElementById('summon-item-desc').textContent = KOTOBA.chikuwa; save.chikuwa = true; persistSave(); }
       document.getElementById('summon-item-svg').innerHTML = svgTrash(run.weapon);
       enemySvg.innerHTML = svgEnemy('stun');
       const lines = run.storyRunMode === 'ch2'
@@ -4470,7 +4592,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       }
     } else {
       aura.classList.remove('fail');
-      bonusWrap.innerHTML = run.oneShotBonus ? '<div class="bonus-tag">一発召喚ボーナス ×1.25</div>' : '';
+      bonusWrap.innerHTML = run.oneShotBonus ? EIGO ? '<div class="bonus-tag">First-try summon!</div>' : '<div class="bonus-tag">一発召喚ボーナス ×1.25</div>' : '';
       typeBadge.textContent = `伝説の剣・${run.weapon.rarity}`;
       typeBadge.className = 'badge ' + (run.weapon.rarity === '伝説' ? 'rarity-densetsu' : run.weapon.rarity === '稀' ? 'rarity-mare' : 'rarity-nami');
       document.getElementById('summon-item-name').textContent = run.weapon.name;
@@ -4492,8 +4614,8 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     }
 
     const seal = weaponSeals[run.weapon.id];
-    document.getElementById('summon-seal-wrap').hidden = !run.isTrash;
-    document.getElementById('btn-summon-retry-trash').hidden = !!run.storyRunMode;
+    document.getElementById('summon-seal-wrap').hidden = !run.isTrash || !!EIGO;
+    document.getElementById('btn-summon-retry-trash').hidden = !!run.storyRunMode || !!EIGO;
     if (run.isTrash) {
       Kotodama.renderShape(document.getElementById('summon-seal'), seal);
       document.getElementById('summon-seal-caption').textContent = seal.name;
@@ -4517,7 +4639,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     document.getElementById('pull-title').textContent = run.isTrash
       ? `${run.weapon.name}を岩から引き抜け！`
       : `${run.weapon.name}の柄を押さえて上へ引き上げろ！`;
-    const easeLabel = run.voiceScore >= 0.85 ? '詠唱が完璧！軽くスッと抜けるぞ'
+    const easeLabel = EIGO ? 'Hold it, and pull straight up!' : run.voiceScore >= 0.85 ? '詠唱が完璧！軽くスッと抜けるぞ'
       : run.voiceScore >= 0.55 ? '詠唱の力で岩が緩んでいる！引き上げろ'
       : '詠唱が弱く岩が固い……ぐいっと引け！';
     document.getElementById('pull-weight-note').textContent = easeLabel;
@@ -4539,7 +4661,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     if (dyUp <= 0 || run.pullProgress >= 1) return;
     // 詠唱がうまいほど・装備の召喚しやすさが高いほど軽く抜ける
     const eqStats = getEquipStats();
-    const sensitivity = 0.0042 + run.voiceScore * 0.0055 + eqStats.summonBonus * 0.004;
+    const sensitivity = (EIGO ? .0085 : 0.0042 + run.voiceScore * 0.0055) + eqStats.summonBonus * 0.004;
     run.pullProgress = Math.min(1, run.pullProgress + dyUp * sensitivity);
     updatePullVisual();
 
@@ -4664,13 +4786,14 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     return a.length >= 3 ? a[a.length >> 1] : 500 + save.audioDelayMs;
   }
   // 声なし：技名の字が1つずつ光り、最後の字で振り終える。くり返し流れる
-  const UTA_HAKU = 150, UTA_MA = 700;
+  const UTA_HAKU = EIGO ? 75 : 150, UTA_MA = 700;
   function slashUtaHajime() {
     const sk = getActiveSlashSkill(), ji = [...sk.kana];
-    slashUta = kokoro() ? { n: ji.length, from: performance.now() + 500, mieta: -1 } : null;
+    slashUta = kokoro() && !EIGO ? { n: ji.length, from: performance.now() + 500, mieta: -1 } : null;
     updateSlashSkillBadge();
     document.getElementById('slash-voice-heard').textContent = slashUta ? '最後の字が光る時に振り終えよう' : `「${sk.kana || sk.name}」と叫びながら斬れ！`;
-    if (slashUta) document.getElementById('slash-mic-state').textContent = '';
+    if (slashUta || EIGO) document.getElementById('slash-mic-state').textContent = '';
+    if (EIGO) document.getElementById('slash-voice-heard').textContent = 'Shout it in your head, and swing!';
   }
   function slashUtaTerasu(now) {
     if (!slashUta || slashLocked) return;
@@ -4693,10 +4816,10 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     slashLocked = true;
     clearTimeout(slashFinishTimer);
     const id = ++zanshinId, from = performance.now(), st = slashStrokes.at(-1), { sk } = koeNoWaza();
-    const matsu = !kokoro() && !IS_TAMESHI && speechActive ? 1700 : 0;
+    const matsu = !EIGO && !kokoro() && !IS_TAMESHI && speechActive ? 1700 : 0;
     slashYukkuri = .1;
     kimeIma = window.KenUgoki?.kime(document.getElementById('slash-stage'), {
-      waza: sk.name, yomi: sk.kana, ken: hitoSrc(run.weapon.id), hito: hitoSrc('hero'),
+      waza: wazaNa(sk) === sk.name ? sk.name : NIHONGO.waza[sk.id][1], yomi: !EIGO ? sk.kana : wazaNa(sk) === sk.name ? '' : wazaNa(sk), ken: hitoSrc(run.weapon.id), hito: hitoSrc('hero'),
       ang: Math.atan2(st.at(-1).y - st[0].y, st.at(-1).x - st[0].x), iro: slashSwordColors()[0]
     });
     playOto('nuketa', { vol: .55, rate: 1.25, yure: 0 });
@@ -4715,6 +4838,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   const slashDemo = { drawing: false, swingGuide: null };
 
   function getActiveSlashSkill() {
+    if (run.isTrash && EIGO) return { ...(SKILLS.find(s => s.id === run.selectedSkillId) || SKILLS[0]), name: run.weapon.skillName, kana: run.weapon.skillName };   // 英語版の外れは名前だけの違い。形も威力も選んだ技のまま
     if (run.isTrash) {
       return {
         id: 'trash_skill',
@@ -4749,7 +4873,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 
     const sel = document.getElementById('slash-skill-select');
     sel.innerHTML = '';
-    if (run.isTrash) {
+    if (run.isTrash && !EIGO) {
       const opt = document.createElement('option');
       opt.value = 'trash_skill';
       opt.textContent = `【ハズレ専用】${run.weapon.skillName}`;
@@ -4788,19 +4912,19 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       startSlashLoop();
     });
 
-    if (!IS_TAMESHI && !kokoro()) startSlashMic();
+    if (!IS_TAMESHI && !kokoro() && !EIGO) startSlashMic();
   }
 
   function updateSlashSkillBadge() {
     const sk = getActiveSlashSkill();
     const sh = SHAPES[sk.shape];
     document.getElementById('slash-shape-badge').textContent = sh.label;
-    document.getElementById('waza-ima').textContent = sk.name;
+    document.getElementById('waza-ima').textContent = wazaNa(sk);
     document.getElementById('btn-waza').disabled = document.getElementById('slash-skill-select').disabled;
     const msg = document.getElementById('slash-overlay-msg');
     msg.classList.remove('kime-ji-hi');
-    msg.innerHTML = slashUta
-      ? `<span class="uta-ji" style="font-size:${Math.min(30, Math.floor(320 / [...sk.kana].length))}px !important">${[...sk.kana].map(c => `<i>${c}</i>`).join('')}</span><span>${sh.guide}</span>`
+    msg.innerHTML = EIGO ? `<span class="uta-ji" style="font-size:${Math.min(30, Math.floor(600 / wazaNa(sk).length))}px !important">${wazaNa(sk)}</span><span>${sh.guide}</span>` : slashUta
+      ? `<span class="uta-ji" style="font-size:${Math.min(30, Math.floor((EIGO ? 600 : 320) / [...sk.kana].length))}px !important">${[...sk.kana].map(c => `<i>${c}</i>`).join('')}</span><span>${sh.guide}</span>`
       : `<span>「${sk.name}」と叫び、${sh.guide}！</span>`;
   }
 
@@ -4813,7 +4937,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     }).join('')}</svg>`;
   }
   function openWazaKami() {
-    if (slashLocked || run.isTrash) return;
+    if (slashLocked || (run.isTrash && !EIGO)) return;
     clearTimeout(slashFinishTimer); slashStrokes = []; slashDemo.swingGuide = null;   // 待っている判定を捨ててから選ぶ
     const box = document.getElementById('waza-narabi'), mine = SKILLS.filter(s => save.unlockedSkills.includes(s.id));
     box.innerHTML = Object.keys(SHAPES).map(sh => {
@@ -5390,6 +5514,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 
   // 一太刀の出来を5つに分ける（神・極・良・可・修行）
   function hanteiSuru({ isCrit, power, chant, shapeMatch }) {
+    if (EIGO) return isCrit && power >= 860 ? 'kami' : isCrit || (power >= 860 && shapeMatch) ? 'goku' : power >= 680 ? 'ryou' : power >= 400 ? 'ka' : 'shugyou';
     if (run.isTrash) return 'shugyou';
     const q = power * .6 + chant * .4;
     if (isCrit && q >= 820) return 'kami';
@@ -5435,20 +5560,21 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     }
 
     const strokeRes = analyzeSwordStrokes(slashStrokes, activeSkill.shape);
-    const chantFactor = Math.max(0.2, run.voiceScore);
-    const circleFactor = Math.max(0.2, run.circleScore);
-    const timingFactor = Math.max(0.2, timingScore);
+    // 英語版の威力は手さばき（陣と剣筋）だけで決まる。どの剣でも、何が出ても同じ
+    const chantFactor = EIGO ? 1 : Math.max(0.2, run.voiceScore);
+    const circleFactor = EIGO ? 1 + run.circleScore * .25 : Math.max(0.2, run.circleScore);
+    const timingFactor = EIGO ? 1 : Math.max(0.2, timingScore);
     const cleanFactor = strokeRes.cleanliness;
     const speedFactor = strokeRes.speedScore;
 
     const shapeBonus = strokeRes.shapeMatch ? 1.35 : 1.0;
-    const oneShotMult = run.oneShotBonus ? 1.25 : 1.0;
-    const rarityMult = run.chant ? run.chant.mult : 1.0;
-    const weaponPower = run.weapon ? run.weapon.power : 1.0;
+    const oneShotMult = run.oneShotBonus && !EIGO ? 1.25 : 1.0;
+    const rarityMult = run.chant && !EIGO ? run.chant.mult : 1.0;
+    const weaponPower = run.weapon && !EIGO ? run.weapon.power : 1.0;
 
     // 全部そろうと、まれに会心の一撃
-    const allHigh = chantFactor >= 0.78 && circleFactor >= 0.72 && timingFactor >= 0.75 && cleanFactor >= 0.78 && speedFactor >= 0.85 && strokeRes.shapeMatch && !run.isTrash;
-    const isCrit = allHigh && (Math.random() < 0.65 || (chantFactor > 0.92 && timingFactor > 0.9));
+    const allHigh = EIGO ? cleanFactor >= .78 && speedFactor >= .85 && strokeRes.shapeMatch : chantFactor >= 0.78 && circleFactor >= 0.72 && timingFactor >= 0.75 && cleanFactor >= 0.78 && speedFactor >= 0.85 && strokeRes.shapeMatch && !run.isTrash;
+    const isCrit = allHigh && (Math.random() < 0.65 || (EIGO ? cleanFactor > .92 : chantFactor > 0.92 && timingFactor > 0.9));
     const critMult = isCrit ? 1.85 : 1.0;
 
     // 掛け算ダメージ計算（装備倍率を反映）
@@ -5470,7 +5596,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 
     // 切りつけ力スコア（0〜1000）・詠唱スコア（0〜1000）
     const slashPowerScore = Math.round(1000 * timingFactor * cleanFactor * speedFactor * (strokeRes.shapeMatch ? 1 : 0.78));
-    const chantTotalScore = Math.round(1000 * (run.voiceScore * 0.65 + run.circleScore * 0.35));
+    const chantTotalScore = Math.round(1000 * (EIGO ? run.voiceScore : run.voiceScore * 0.65 + run.circleScore * 0.35));
 
     // 一言アドバイス（足りなかった所）
     let advice = '見事な一太刀だ！';
@@ -5481,9 +5607,11 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       { score: timingFactor, msg: koeMsg },
       { score: run.voiceScore, msg: kokoro() ? '詠唱の時、光と指の速さがずれた' : '詠唱が噛み気味だった' },
       { score: run.circleScore, msg: '魔法陣のなぞりが少し外れた' }
-    ];
+    ].slice(0, EIGO ? 2 : 5);
     checks.sort((a, b) => a.score - b.score);
-    if (run.isTrash) {
+    if (run.isTrash && EIGO) {
+      advice = `You beat an army with a ${run.weapon.name}!`;
+    } else if (run.isTrash) {
       advice = `${run.weapon.name}ではやはり威力が足りない…`;
       adviceGood = false;
     } else if (!strokeRes.shapeMatch) {
@@ -5493,7 +5621,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       advice = checks[0].msg;
       adviceGood = false;
     } else if (isCrit) {
-      advice = '神域の会心の一撃！すべてが完璧に噛み合った！';
+      advice = EIGO ? 'A godly critical hit! What a swing!' : '神域の会心の一撃！すべてが完璧に噛み合った！';
       adviceGood = true;
     }
 
@@ -5569,7 +5697,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 
     const expGain = Math.max(20, Math.round(finalDamage / 18) + (isCrit ? 60 : 0));
     const lvUp = keikenIreru(expGain);
-    save.gold = (save.gold || 0) + (run.isTrash ? 15 : 35);
+    save.gold = (save.gold || 0) + (run.isTrash && !EIGO ? 15 : 35);
     const newlyUnlocked = checkSkillUnlocks();
 
     save.records.push({
@@ -5577,8 +5705,8 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       total: finalDamage,
       slash: slashPowerScore,
       chant: chantTotalScore,
-      skillName: activeSkill.name,
-      weaponName: run.weapon.name,
+      skillName: naMoto(activeSkill.name),
+      weaponName: naMoto(run.weapon.name),
       isTrash: run.isTrash,
       crit: isCrit,
       kokoro: kokoro() || undefined
@@ -5589,11 +5717,11 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
         save.records.filter(x => nowTs - x.ts < hi * 864e5).sort((a, b) => b[cat] - a[cat]).slice(0, 20).forEach(x => nokosu.add(x));
       save.records = save.records.filter(x => nokosu.has(x));
     }
-    const kyouTen = slashPowerScore + chantTotalScore, kyouYoi = run.kyou && kyouTsukeru(kyouTen);
+    const kyouTen = EIGO ? slashPowerScore : slashPowerScore + chantTotalScore, kyouYoi = run.kyou && kyouTsukeru(kyouTen);
     run.fuda = run.kyou
       ? { ten: kyouTen, tan: '点', midashi: activeSkill.name, ken: run.weapon.id, bun: `今日の天啓「${run.chant.text}」`, sub: `${KYOU_HI().replace(/-/g, '/')}　${run.weapon.name}` }
       : { ten: finalDamage, tan: 'ダメージ', midashi: activeSkill.name, ken: run.weapon.id, bun: `「${run.chant.text}」`, sub: `${run.weapon.name}　${getRankByLv(save.lv)} Lv.${save.lv}` };
-    run.juni = { shu: 'ichigeki', total: finalDamage, slash: slashPowerScore, chant: chantTotalScore, koe: !kokoro(), kyou: run.kyou || undefined, waza: activeSkill.name, ken: run.weapon.name };
+    run.juni = { shu: 'ichigeki', total: finalDamage, slash: slashPowerScore, chant: chantTotalScore, koe: !kokoro(), kyou: run.kyou || undefined, waza: naMoto(activeSkill.name), ken: naMoto(run.weapon.name) };
     // 終章「奥義」の天裂斬を成功させたら物語・第一幕クリア！
     if (run.storyRunMode === 'ch5') {
       save.story.completed = true;
@@ -5620,7 +5748,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       }
       showResultScene({
         damage: finalDamage,
-        skillName: activeSkill.name,
+        skillName: wazaNa(activeSkill),
         weaponName: run.weapon.name,
         advice,
         adviceGood,
@@ -5659,13 +5787,13 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     setTimeout(() => { if (currentScene === 'scene-result') sfxWoodHit(); }, 780);
     document.getElementById('res-jiko').hidden = !(res.kyou ? res.kyou.yoi : res.jiko);
     document.getElementById('res-jiko').textContent = res.kyou ? '今日の自己最高' : '自己最高';
-    document.getElementById('res-tan').textContent = res.kyou ? '今日の天啓の点（詠唱と太刀筋の腕）' : 'ダメージ';
+    document.getElementById('res-tan').textContent = res.kyou ? EIGO ? 'Today’s sword score' : '今日の天啓の点（詠唱と太刀筋の腕）' : 'ダメージ';
     if (run.fuda) run.fuda.han = han.textContent;
     document.getElementById('btn-result-fuda').hidden = !window.KenFuda;
     const zen = document.getElementById('res-zenkoku');
     zen.hidden = true;
     document.getElementById('res-iikoe').hidden = !window.KenIikoe || run.isTrash || kokoro();
-    if (run.juni && !run.isTrash) window.KenJuni?.kekka(zen, run.juni);
+    if (run.juni && (EIGO || !run.isTrash)) window.KenJuni?.kekka(zen, run.juni);
     const koto = KOTOBA.serifu?.hantei?.[res.hantei] || [];
     document.getElementById('res-genzo').textContent = koto.length ? `源蔵「${koto[Math.floor(Math.random() * koto.length)].replace(/[「」]/g, '')}」` : '';
     const advEl = document.getElementById('res-advice');
@@ -5684,6 +5812,10 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       ['難しさ／珍しさ', `★${run.chant.diff || getChantDifficulty(run.chant.kana)}・${run.chant.rarity} ×${run.chant.mult}`],
       ['装備補正', `攻撃 ×${getEquipStats().dmgMult.toFixed(2)}　召喚 +${Math.round(getEquipStats().summonBonus * 100)}%`]
     ];
+    if (EIGO) items.splice(0, items.length - 1,  // 唱えた結果と、手さばきの結果を分けて並べる
+      ['Your chant', `${res.chantPct}%`], ['Level', `★${run.chant.diff || getChantDifficulty(run.chant.kana)} ${run.chant.rarity}`], ['First try', res.oneShot ? 'Yes!' : 'No'],
+      ['Clean blade', `${res.cleanPct}%`], ['Swing speed', res.speedPct >= 95 ? 'Great' : `${res.speedPct}%`], ['Right shape', res.shapeMatch ? '×1.35' : 'No'],
+      ['Magic circle', run.circleScore ? `+${Math.round(run.circleScore * 25)}%` : 'Skipped']);
     bd.innerHTML = items.map(([k, v], i) => `<div class="bd-item" style="--i:${i}"><span>${k}</span><strong>${v}</strong></div>`).join('');
 
     document.getElementById('res-rank-name').textContent = `${getRankByLv(save.lv)}（Lv.${save.lv}）`;
@@ -5744,7 +5876,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
         <div class="rank-num ${topCls}">${idx + 1}</div>
         <div style="flex:1; min-width:0;">
           <div style="font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-            ${rec.skillName} <span style="font-size:11px; color:var(--text-dim);">(${rec.weaponName})</span>
+            ${naMise(rec.skillName)} <span style="font-size:11px; color:var(--text-dim);">(${naMise(rec.weaponName)})</span>
           </div>
           <div style="font-size:11px; color:var(--text-dim);">${dateStr}${rec.crit ? '・会心' : ''}</div>
         </div>
@@ -6210,10 +6342,13 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
         stopSpeech();
         document.getElementById('btn-mic-toggle').textContent = '録音開始';
         document.getElementById('chant-mic-status').textContent = '停止中（押して再開）';
+        if (run.dan === 'koe') koeAnnai();
       } else {
-        startChantMic(run.heardText);
+        startChantMic(EIGO ? '' : run.heardText);
       }
     });
+    document.getElementById('btn-jin-tobasu')?.addEventListener('click', () => { if (magicPointer === null) { sfxClick(); jinOwari(); } });
+    document.querySelectorAll('[data-tonae]').forEach(b => b.addEventListener('click', () => { sfxClick(); tonaeKaeru(b.dataset.tonae); }));
     document.getElementById('btn-jin-kesu').addEventListener('click', () => { if (magicPointer === null) { sfxClick(); resetMagicTrace(); updateChantMeters(); } });
     document.getElementById('btn-finish-chant').addEventListener('click', () => finishChantAndSummon());
     document.getElementById('btn-shrine-map').addEventListener('click', openJourneyMap);
@@ -6233,7 +6368,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       if (!run.chant) return;
       run.assisted = true;
       handleChantText(run.chant.kana);
-      showToast('声が共鳴した！ 光の魔法陣をなぞろう！');
+      showToast(run.dan === 'koe' ? 'The words rang true!' : '声が共鳴した！ 光の魔法陣をなぞろう！');
     });
 
     // Summon buttons
@@ -6486,10 +6621,10 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     });
     document.getElementById('btn-reset-save').addEventListener('click', () => {
       if (confirm('これまでの記録と技の解放を初期化しますか？')) {
-        const { muted, bgmOff, audioDelayMs, utaikata } = save;
+        const { muted, bgmOff, audioDelayMs, utaikata, tonae } = save;
         window.KenTatakai?.tomaru(true);
         const { iikoe, juni } = save;
-        save = Object.assign(defaultSave(), { muted, bgmOff, audioDelayMs, utaikata });
+        save = Object.assign(defaultSave(), { muted, bgmOff, audioDelayMs, utaikata, tonae });
         if (iikoe.dasita) { save.iikoe = iikoe; save.juni.dare = juni.dare; window.KenIikoe?.kesu(); }
         persistSave();
         storyState = null; journeyState = null; storyReplayMode = false;
@@ -6535,11 +6670,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       shoutName: '縦一閃', shoutKana: 'たていっせん',
       intro: 'ここで初めて声を使うぞ！ 「縦一閃（たていっせん）」と叫びながら縦に振れ！' },
     { id: 'd7', name: '詠唱しながら魔法陣', shape: 'magic_circle', voice: true, chant: true,
-      chants: [
-        CHANTS.find(c => c.id === 'e04'), // 風よ、剣となれ (9かな ★1)
-        CHANTS.find(c => c.id === 'e01'), // 蒼き刃よ、目覚めよ (11かな ★1)
-        CHANTS.find(c => c.id === 'e06')  // 星よ、闇を裂け (8かな ★1)
-      ],
+      chants: ['e04', 'e01', 'e06'],   // 風よ、剣となれ／蒼き刃よ、目覚めよ／星よ、闇を裂け（どれも ★1）
       intro: '最後の稽古じゃ！ 短い詠唱を唱えながら、光の輪を指でなぞるぞ！' }
   ];
 
@@ -6686,7 +6817,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       ], () => {
         startRevelation({
           storyRunMode: 'ch2',
-          chant: { id: 'story_ch2', rarity: '伝説', diff: 1, mult: 1.55, text: '光よ、来たれ', kana: 'ひかりよきたれ' }
+          chant: monogatariChant()
         });
       }, skyHtml, 'theme-sky');
     } else if (idx === 3) {
@@ -6718,7 +6849,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
         { speaker: '師範・源蔵', text: '「最後に必殺奥義『天裂斬（てんれつざん）』を授けよう！ 縦一文字の極意じゃ！」', svg: svgSword(SWORDS[4]) },
         { speaker: '師範・源蔵', text: '「預かっていた力、今こそ解き放て！ 詠唱・抜刀・必殺の一撃を見せるのじゃ！」', nextLabel: '奥義に挑む' }
       ], () => {
-        const ch5Chant = Object.assign({}, CHANTS.find(c => c.id === 'e01') || CHANTS[0], { rarity: '伝説', mult: 1.55 });
+        const ch5Chant = Object.assign({}, eishouWa('e01') || CHANTS[0], { rarity: '伝説', mult: 1.55 });
         startRevelation({
           storyRunMode: 'ch5',
           chant: ch5Chant
@@ -7015,6 +7146,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 
       const bar = document.getElementById('story-drill-bar');
       bar.classList.add('show');
+      document.getElementById('btn-story-demo').hidden = !!drill.chant && eigoDe();
       const micBtn = document.getElementById('btn-story-mic');
       const checkBtn = document.getElementById('btn-story-chant-check');
       const tameshiBar = document.getElementById('tameshi-story-bar');
@@ -7022,7 +7154,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       assistBox.classList.remove('show');
       document.getElementById('story-drill-star').textContent = '';
 
-      const firstChant = drill.chant ? drill.chants[0] : null;
+      const firstChant = drill.chant ? eishouWa(drill.chants[0]) : null;
       if (drill.voice) {
         micBtn.style.display = 'inline-flex';
         micBtn.textContent = '録音開始';
@@ -7068,13 +7200,14 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       };
 
       if (drill.chant) refreshStoryChantGuide();
-      if (drill.voice && kokoro()) {
+      if (drill.voice && (kokoro() || (EIGO && !drill.chant))) {
         micBtn.style.display = 'none';
         if (!drill.chant) {
           storyState.voiceScore = .9;
           document.getElementById('story-voice-label').textContent = `心の中で「${drill.shoutKana}」と叫びながら縦に振れ！`;
         }
-      } else if (drill.voice && !IS_TAMESHI) {
+      } else if (drill.voice && EIGO) micBtn.textContent = 'Tap and chant';   // ボタンを押した時に始める
+      else if (drill.voice && !IS_TAMESHI) {
         startStoryDrillMic();
       }
       startStoryLoop();
@@ -7102,7 +7235,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       const pct = Math.round(storyState.voiceScore * 100);
       document.getElementById('story-voice-label').textContent = `詠唱の正確さ ${pct}%`;
       if (storyState.voiceScore >= 0.55) sfxMagicSpark();
-      if (storyState.circleScore >= 0.35) scheduleAutoChantCheck(storyState.voiceScore >= 0.9 ? 700 : 1300);
+      if (storyState.circleScore >= 0.35 || eigoDe()) scheduleAutoChantCheck(storyState.voiceScore >= 0.9 ? 700 : 1300);
     } else {
       storyState.voiceScore = storyState.assisted ? 1 : evaluateShoutMatch(storyState.heardText, storyState.drill.shoutKana);
       document.getElementById('story-voice-label').textContent = `声：「${heardKana(storyState.heardText)}」→ さあ縦に振れ！`;
@@ -7117,7 +7250,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       autoChantTimer = null;
       if (!storyState || storyState.mode !== 'drill' || !storyState.drill.chant || storyState.locked) return;
       if (storyState.drawing || currentScene !== 'scene-story') return;
-      if (!storyState.heardText || storyState.circleScore < 0.35) return;
+      if (!storyState.heardText || (storyState.circleScore < 0.35 && !eigoDe())) return;
       checkStoryChantDrill();
     }, delay);
   }
@@ -7131,7 +7264,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     }
     const vs = storyState.voiceScore;
     const cs = storyState.circleScore;
-    const heardShown = storyState.heardText ? `（聞こえた声：「${heardKana(storyState.heardText).slice(-30)}」）` : '（声が聞こえておらぬ）';
+    const heardShown = storyState.heardText ? `（聞こえた声：「${kikoetaJi(storyState.heardText).slice(-34)}」）` : '（声が聞こえておらぬ）';
     // 失敗した回の魔法陣の線・声は消して、まっさらからやり直す
     const resetChantTry = () => {
       storyState.strokes = [];
@@ -7144,24 +7277,24 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     if (vs < 0.45) {
       storyState.voiceFailCount += 1;
       sfxSummonFail();
-      setStoryFeedback(kokoro() ? `心の声がまだ弱いぞ（${Math.round(vs * 100)}%）！ 光の玉と同じ速さでなぞるのじゃ！` : `詠唱がまだ弱いぞ（${Math.round(vs * 100)}%）！「${storyState.currentChant.kana}」と唱えよ！${heardShown}`, 'warn');
+      setStoryFeedback(kokoro() ? `心の声がまだ弱いぞ（${Math.round(vs * 100)}%）！ 光の玉と同じ速さでなぞるのじゃ！` : `詠唱がまだ弱いぞ（${Math.round(vs * 100)}%）！「${EIGO ? tehonJi(storyState.currentChant) : storyState.currentChant.kana}」と唱えよ！${heardShown}`, 'warn');
       resetChantTry();
       if (storyState.voiceFailCount >= 2) {
         const box = document.getElementById('story-assist-box');
         box.classList.add('show');
-        document.getElementById('story-assist-kana').textContent = storyState.currentChant.kana.split('').join('・');
+        document.getElementById('story-assist-kana').textContent = tsubu(EIGO ? tehonJi(storyState.currentChant) : storyState.currentChant.kana);
       }
       return;
     }
-    if (cs < 0.35) {
+    if (cs < 0.35 && !eigoDe()) {
       sfxClick();
       setStoryFeedback('魔法陣の円をもっとぐるっとなぞるのじゃ！', 'warn');
       resetChantTry();
       return;
     }
-    const total = vs * 0.6 + cs * 0.4;
+    const total = eigoDe() ? vs : vs * 0.6 + cs * 0.4;
     const stars = total >= 0.82 ? 3 : (total >= 0.65 ? 2 : 1);
-    onDrillPass(stars, stars === 3 ? '見事な詠唱と魔法陣じゃ！' : stars === 2 ? 'よい呼吸じゃ！ 光が集まったぞ！' : '合格！ もっと大きく円を描くとさらに良い！');
+    onDrillPass(stars, eigoDe() ? ['A pass! Say it slower and clearer.', 'Good breath! The light is gathering!', 'A splendid chant!'][stars - 1] : stars === 3 ? '見事な詠唱と魔法陣じゃ！' : stars === 2 ? 'よい呼吸じゃ！ 光が集まったぞ！' : '合格！ もっと大きく円を描くとさらに良い！');
   }
 
   function onDrillPass(stars, msg) {
@@ -7201,7 +7334,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       // 次の1回の準備
       storyState.strokes = []; storyState.assisted = false;
       if (storyState.drill.chant) {
-        const nextChant = storyState.drill.chants[storyState.passCount % storyState.drill.chants.length];
+        const nextChant = eishouWa(storyState.drill.chants[storyState.passCount % storyState.drill.chants.length]);
         storyState.currentChant = nextChant;
         storyState.heardText = '';
         storyState.voiceScore = 0;
@@ -7212,7 +7345,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
         if (speechActive) startStoryDrillMic();
       } else if (storyState.drill.voice) {
         storyState.heardText = '';
-        storyState.voiceScore = kokoro() ? .9 : 0;
+        storyState.voiceScore = kokoro() || EIGO ? .9 : 0;
         if (IS_TAMESHI) document.getElementById('tameshi-story-input').value = storyState.drill.shoutName;
       }
     }
@@ -7516,7 +7649,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
           if (storyState.voiceFailCount >= 2) {
             const box = document.getElementById('story-assist-box');
             box.classList.add('show');
-            document.getElementById('story-assist-kana').textContent = d.shoutKana.split('').join('・');
+            document.getElementById('story-assist-kana').textContent = tsubu(d.shoutKana);
           }
           return;
         }
@@ -7668,6 +7801,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       if (!storyState || storyState.mode === 'dialogue' || storyState.locked || storyState.drawing) return;
       ev.preventDefault();
       if (stCanvas.setPointerCapture) { try { stCanvas.setPointerCapture(ev.pointerId); } catch (e) {} }
+      if (eigoDe() && storyState.mode === 'drill' && storyState.drill.chant) return;
       const p = stPos(ev);
       clearTimeout(autoChantTimer);
 
@@ -7750,6 +7884,12 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   function refreshStoryChantGuide() {
     hideStoryChantGuide();
     showChantReading('story-chant-reading', 'story-chant-text', storyState.currentChant);
+    if (eigoDe()) {                               // 声だけの稽古。陣は飾り
+      document.getElementById('story-seal').removeAttribute('hidden');
+      Kotodama.renderShape(document.getElementById('story-seal'), woodenSeal);
+      document.getElementById('story-voice-label').textContent = 'Tap the button, then say the words';
+      return;
+    }
     storyChantGuide = mountChantGuide(document.getElementById('story-seal'),
       document.getElementById('story-seal-caption'), woodenSeal, storyState.currentChant, 'story-chant-reading');
     storyState.kokoroK = kokoroHajime();
@@ -7813,6 +7953,14 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     return EQUIP_ITEMS.find(x => x.id === id) || JOURNEY_EQUIP_SWORDS.find(x => x.id === id) || null;
   }
 
+  // 英語版の剣の強さ：買った剣と、戦いに勝った章のうち、いちばん強い物。祠の剣は見た目だけで、どれを付けても同じ
+  function eigoTsuyosa() {
+    const j = save.journey, katta = ch => ch.id <= j.maxClearedChapter || (ch.id === j.currentChapter && ['aftermath', 'shrine', 'awake', 'party', 'clue'].includes(j.step));
+    const shou = JOURNEY_SHRINES[JOURNEY_CHAPTERS.filter(ch => ch.sword && katta(ch)).length - 1];
+    const mono = EQUIP_ITEMS.filter(it => it.slot === 'weapon' && (save.equip.owned.includes(it.id) || save.equip.slots.weapon === it.id));
+    return { dmg: Math.max(0, shou?.damage || 0, ...mono.map(it => it.dmgBonus)), power: Math.max(0, shou?.power || 0, ...mono.map(it => it.powerBonus)) };
+  }
+
   function getEquipStats() {
     const slots = (save.equip && save.equip.slots) || {};
     let dmgBonus = 0;
@@ -7823,11 +7971,12 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
       const it = getEquipItem(slots[s.id]);
       equippedItems[s.id] = it;
       if (it) {
-        dmgBonus += it.dmgBonus || 0;
+        dmgBonus += EIGO && s.id === 'weapon' ? 0 : it.dmgBonus || 0;
         summonBonus += it.summonBonus || 0;
-        powerBonus += it.powerBonus || 0;
+        powerBonus += EIGO && s.id === 'weapon' ? 0 : it.powerBonus || 0;
       }
     }
+    if (EIGO) { const t = eigoTsuyosa(); dmgBonus += t.dmg; powerBonus += t.power; }
     return {
       dmgMult: Number((1 + dmgBonus).toFixed(2)),
       summonBonus,
@@ -8130,7 +8279,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 
   const JOURNEY_EQUIP_SWORDS = JOURNEY_SHRINES.map((shrine, i) => ({
     ...SWORDS[i], slot: 'weapon', weaponType: 'sword', blade: shrine.blade,
-    dmgBonus: shrine.damage, summonBonus: .04 + i * .025, powerBonus: shrine.power
+    dmgBonus: EIGO ? 0 : shrine.damage, summonBonus: .04 + i * .025, powerBonus: EIGO ? 0 : shrine.power
   }));
 
   const JOURNEY_STEPS = [
@@ -8280,7 +8429,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     resetRun();
     run.journeyShrine = state;
     run.shrineFails = fails;
-    run.chant = CHANTS.find(chant => chant.id === seal.chant);
+    run.chant = eishouWa(seal.chant);
     run.summonSword = SWORDS.find(sword => sword.id === seal.id);
     openChantScene();
   }
@@ -8291,14 +8440,14 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     document.getElementById('chant-enemy-state').textContent = `${state.ch.shortLabel}・${run.summonSword.name}の祠`;
     document.getElementById('chant-enemy-line').textContent = run.shrineFails >= 2
       ? '剣が力を貸そうとしている。もう一度試すか、手助けを受けよう。'
-      : '陣をすべてなぞりながら唱えよう。声と線がそろうと剣が目を覚ます。';
+      : eigoDe() ? 'Say the words out loud. If they reach the sword, it will wake.' : '陣をすべてなぞりながら唱えよう。声と線がそろうと剣が目を覚ます。';
   }
 
   function finishJourneyShrine(assisted = false) {
     const state = run.journeyShrine;
     if (currentScene !== 'scene-chant' || state !== journeyState) return;
     const threshold = Math.max(.28, .45 - getEquipStats().summonBonus * .4);
-    const traced = run.circleScore >= .35 && magicUserStrokes.filter(stroke => stroke.length > 1).length >= nowSeal().strokes.length;
+    const traced = eigoDe() || run.circleScore >= .35 && magicUserStrokes.filter(stroke => stroke.length > 1).length >= nowSeal().strokes.length;
     if ((run.heardText && run.voiceScore >= threshold && traced) || (assisted && run.shrineFails >= 2)) {
       const id = run.summonSword.id;
       if (!save.journey.swords.includes(id)) save.journey.swords.push(id);
@@ -8514,7 +8663,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
         <div class="shop-item-icon">${svgEquipIcon(it)}</div>
         <div class="shop-item-body">
           <div class="shop-item-name">${it.name}${isEquipped ? ' <span style="color:var(--emerald); font-size:11px;">★装備中</span>' : ''}</div>
-          <div class="shop-item-eff">ダメ+${Math.round(it.dmgBonus * 100)}% ／ 召喚+${Math.round(it.summonBonus * 100)}% ／ 強さ+${it.powerBonus}</div>
+          <div class="shop-item-eff">${EIGO && it.slot === 'weapon' ? it.blade ? 'Looks only. Your strength comes from the battles you win.' : `Damage +${Math.round(it.dmgBonus * 100)}% once you own it · Summon +${Math.round(it.summonBonus * 100)}%` : `ダメ+${Math.round(it.dmgBonus * 100)}% ／ 召喚+${Math.round(it.summonBonus * 100)}% ／ 強さ+${it.powerBonus}`}</div>
           <div class="shop-item-desc">${it.desc}</div>
         </div>
         <div>${btnHtml}</div>
@@ -9580,6 +9729,8 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     startIchigeki();
   }
 
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { sfxClick(); persistSave(); try { localStorage.setItem('densetsu_no_ken_go', b.dataset.go); } catch (e) {} location.href = b.dataset.go === 'en' ? 'en.html' : './?lang=ja'; }));
+
   document.getElementById('btn-story-skip-tutorial').addEventListener('click', () => {
     sfxClick();
     showChoice('チュートリアルをスキップしますか？', '続きはタイトルの「チュートリアル」からいつでも遊べます。', [
@@ -9615,9 +9766,9 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     },
     katachi: (w, h, shape, cy) => swingPaths(w, h, shape, cy).map(p => Array.from({ length: 25 }, (_, i) => pointOnSwordPath(p, i / 24))),
     muki(shape) { const p = swingPaths(200, 300, shape, 150)[0].points; return Math.atan2(p.at(-1).y - p[0].y, p.at(-1).x - p[0].x) || 0; },
-    kime: (box, sk, ang) => window.KenUgoki?.kime(box, { waza: sk.name, yomi: sk.kana, ken: hitoSrc(getEquipStats().equippedItems.weapon?.id || 'eq_w01'), hito: hitoSrc('hero'), ang, iro: window.KenCore.colors()[0] }),
+    kime: (box, sk, ang) => window.KenUgoki?.kime(box, { waza: sk.name, yomi: EIGO ? '' : sk.kana, ken: hitoSrc(getEquipStats().equippedItems.weapon?.id || 'eq_w01'), hito: hitoSrc('hero'), ang, iro: window.KenCore.colors()[0] }),
     saki(e, ba) { hitoImg(e); preloadHaikei(ba); },
-    tameshi: IS_TAMESHI,
+    tameshi: IS_TAMESHI, naMise,
     // 全国の順位と声は、どの住所で遊んでも会社のサーバーの1つに集める（試しの画面だけは手元の口）
     api: n => new URL(n, new URL(window.KEN_API || (/\.ts\.net$/.test(location.hostname) && location.pathname.includes('/v2/') ? 'https://ken.133-18-160-165.sslip.io/ken/api/' : '../api/'), location.href)).href,
     dare() {                                    // この端末の番号（名前とは別の、でたらめな字）
@@ -9627,7 +9778,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
     oto() { const m = save.muted; save.muted = false; try { return getAudio(); } finally { save.muted = m; } },
     kyokuTome(b) { kyokuTomare = b; kyokuMawasu(); }, modoruTsumu,
     eishou: {
-      id: c => CHANTS.find(x => x.id === c), ima: () => run.chant || kyouChant(),
+      id: c => CHANTS.find(x => x.id === c) || NIHONGO?.chants.find(x => x.id === c), ima: () => EIGO && (run.chant || kyouChant()).moji ? window.KenCore.eishou.erabu() : run.chant || kyouChant(),
       erabu(ima) { const l = CHANTS.filter(c => c.diff <= 3 && c !== ima); return l[Math.floor(Math.random() * l.length)]; }
     },
     iikoeMiteru: () => rankCat === 'iikoe', iikoe: window.KenIikoe ? (...a) => window.KenIikoe.egaku(...a) : null,
@@ -9648,6 +9799,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
 
   // 声を送る窓（koe.js）に、今の場面と最後に聞こえた言葉だけを渡す
   window.KenNow = {
+    go: EIGO ? 'en' : 'ja',
     scene: () => {
       const sc = currentScene;
       const j = sc === 'scene-journey-stage' ? document.getElementById('journey-stage-pill') : sc === 'scene-story' ? document.getElementById('story-chapter-pill') : null;
@@ -9657,7 +9809,7 @@ input[type="range"], input[type="checkbox"] { accent-color: #8a4b14; }
   };
 })();
 </script>
-<script src="han.js?1.4.0"></script>
-<script src="koe.js?1.4.0"></script>
+<script src="han.js?1.5.0"></script>
+<script src="koe.js?1.5.0"></script>
 </body>
 </html>

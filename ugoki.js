@@ -171,7 +171,8 @@ window.KenUgoki = (() => {
     const mado = put('div', 'kime-mado');
     for (const [cls, src] of [['kime-ken', o.ken], ['kime-hito', o.hito]]) if (src) { const m = new Image(); m.className = cls; m.alt = ''; m.src = src; mado.append(m); }
     const ji = put('div', 'kime-ji'), b = document.createElement('b'), sm = document.createElement('small');
-    b.textContent = o.waza; b.style.fontSize = `${Math.min(54, Math.floor(box.clientWidth * .6 / Math.max(3, [...o.waza].length)))}px`;
+    const EN = !!window.KEN_EIGO, nagai = EN ? Math.max(5, ...o.waza.split(/[ -]/).map(w => w.length)) * .56 : Math.max(3, [...o.waza].length);
+    b.textContent = o.waza; b.style.fontSize = `${Math.min(EN ? 44 : 54, Math.floor(box.clientWidth * .6 / nagai))}px`;   // 英語は言葉の切れ目で折り返す
     sm.textContent = o.yomi || ''; ji.append(b, sm);
     const shita = put('div', 'kime-shita');
     put('div', 'kime-sen');

@@ -16,7 +16,7 @@ window.KenJuni = (() => {
     last = d;
     if (!J().dasu) return null;
     return hanasu(C().api('juni'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode: 'ken1', dare: C().dare(), name: J().na, lv: C().save().lv, han: window.KEN_HAN, tameshi: C().tameshi || undefined, ...d }) });
+      body: JSON.stringify({ mode: 'ken1', go: window.KEN_EIGO ? 'en' : undefined, dare: C().dare(), name: J().na, lv: C().save().lv, han: window.KEN_HAN, tameshi: C().tameshi || undefined, ...d }) });
   }
   function naKaku(ato) {                          // 名前を決める紙
     C().choice('全国の順位に出す', 'この名前と点が、全国の順位に出ます。名前は10文字まで。本名は書かないでください。<input id="juni-na" type="text" maxlength="10" placeholder="名無しの剣士" autocomplete="off" style="display:block; width:100%; margin-top:12px; font-size:17px;">', [
@@ -63,7 +63,7 @@ window.KenJuni = (() => {
     $('btn-juni-na').textContent = J().dasu ? `名前：${J().na || '名無しの剣士'}` : '自分も順位に出す';
     const list = $('rank-list'), id = ++ban;
     list.innerHTML = '<div class="card rank-kara">順位を取り寄せています…</div>';
-    hanasu(C().api('juni') + '?' + new URLSearchParams({ mode: 'ken1', cat, kikan: cat === 'kyou' ? 'today' : kikan, obi, dare: J().dasu ? C().dare() : '' })).then(o => {
+    hanasu(C().api('juni') + '?' + new URLSearchParams({ mode: 'ken1', cat: cat === 'kyou' && window.KEN_EIGO ? 'kyouen' : cat, kikan: cat === 'kyou' ? 'today' : kikan, obi, dare: J().dasu ? C().dare() : '' })).then(o => {
       if (id !== ban || C().scene() !== 'scene-ranking') return;
       list.textContent = '';
       const kara = t => { const e = document.createElement('div'); e.className = 'card rank-kara'; e.textContent = t; list.append(e); };
@@ -73,8 +73,8 @@ window.KenJuni = (() => {
         const e = document.createElement('div'); e.className = 'rank-item' + (r.ore ? ' highlight' : '');
         e.innerHTML = '<div class="rank-num"></div><div class="rank-na"><b></b><small></small></div><div class="rank-ten"></div>';
         e.children[0].textContent = n; if (n <= 3) e.children[0].classList.add('top' + n);
-        e.querySelector('b').textContent = r.na; e.querySelector('small').textContent = `Lv.${r.lv}${cat === 'total' && r.waza ? '　' + r.waza : ''}`;
-        e.children[2].textContent = r.ten.toLocaleString() + TAN[cat];
+        e.querySelector('b').textContent = C().naMise(r.na); e.querySelector('small').textContent = `Lv.${r.lv}${cat === 'total' && r.waza ? '　' + C().naMise(r.waza) : ''}`;
+        e.children[2].textContent = r.ten.toLocaleString() + (window.KEN_EIGO ? ' ' + TAN[cat].trim() : TAN[cat]);
         list.append(e);
       };
       o.juni.forEach((r, i) => gyou(i + 1, r));
